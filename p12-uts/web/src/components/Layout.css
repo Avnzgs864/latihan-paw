@@ -1,0 +1,157 @@
+* {
+  box-sizing: border-box;
+}
+
+.kerangka {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #f5f6f8;
+  color: #1f2937;
+}
+
+.kepala {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 20px 30px;
+  background-color: #AC81C6;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.menu a.active {
+  font-weight: 600;
+}
+
+.isi {
+  flex: 1;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.tombol-latihan {
+  display: inline-block;
+  padding: 12px 20px;
+  margin-top: 16px;
+  border: 1px solid #AC81C6;
+  border-radius: 8px;
+  color: #AC81C6;
+  transition: none;
+}
+
+.tombol-latihan:hover {
+  background-color: #AC81C6;
+  color: #ffffff;
+}
+
+.kaki {
+  padding: 1rem 1.5rem;
+  border-top: 1px solid #dcdcdc;
+  color: #57606a;
+  font-size: 0.9rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.aksi {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.isi dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.25rem 1rem;
+}
+
+.isi dt {
+  font-weight: 600;
+}
+
+.isi dd {
+  margin: 0;
+}
+
+.daftar-kartu {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.kartu {
+  padding: 1rem;
+  border: 1px solid #dcdcdc;
+  border-radius: 8px;
+}
+
+.kartu h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1.05rem;
+}
+
+.kartu p {
+  margin: 0;
+  color: #57606a;
+}
+
+.alat-koleksi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.alat-koleksi input,
+.alat-koleksi select {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #c4c4c4;
+  border-radius: 6px;
+  font: inherit;
+}
+
+@media (max-width: 768px) {
+  .kepala {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .daftar-kartu {
+    grid-template-columns: 1fr;
+  }
+}
+
+.kerangka,
+.kerangka * {
+    box-sizing: border-box;
+}
+
+.menu a {
+  padding: 10px 14px;
+  border-radius: 8px;
+  color: #374151;
+  text-decoration: none;
+}
+
+.menu a:hover {
+  background-color: #ffffff;
+  color: #AC81C6;
+  transform: translateY(-2px);
+}
+
+.nama {
+    font-weight: 600;
+    color: #166534;
+}
