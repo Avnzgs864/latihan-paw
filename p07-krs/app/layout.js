@@ -10,6 +10,7 @@ export default function RootLayout({ children }) {
         <nav>
           <Link href="/">Mata kuliah</Link>
           <Link href="/krs">Tabel KRS</Link>
+          <Link href="/ringkas">Ringkas</Link>
         </nav>
         {children}
       </body>
