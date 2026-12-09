@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>124140126_TUGAS4_PEMWEB</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10.5pt; color: #1f2933; line-height: 1.5; }
+  h1 { font-size: 17pt; margin: 0 0 2px; }
+  h2 { font-size: 12.5pt; margin: 20px 0 8px; padding-bottom: 3px; border-bottom: 2px solid #7a4fa3; color: #4b2a6b; }
+  h3 { font-size: 11pt; margin: 14px 0 4px; }
+  .sub { color: #52606d; margin: 0 0 14px; }
+  table { border-collapse: collapse; width: 100%; margin: 6px 0 10px; }
+  th, td { border: 1px solid #cbd2d9; padding: 4px 7px; text-align: left; vertical-align: top; }
+  th { background: #f1ebf7; }
+  code { font-family: Consolas, monospace; font-size: 9.5pt; background: #f4f5f7; padding: 0 3px; border-radius: 3px; }
+  pre { font-family: Consolas, monospace; font-size: 8.8pt; background: #f4f5f7; border: 1px solid #e4e7eb; padding: 8px; white-space: pre-wrap; margin: 6px 0; }
+  img { max-width: 100%; border: 1px solid #cbd2d9; margin: 6px 0 2px; }
+  .kecil { max-width: 70%; }
+  .ket { font-size: 9pt; color: #52606d; margin: 0 0 10px; }
+  .identitas td:first-child { width: 28%; font-weight: 600; background: #fafafa; }
+  .pecah { page-break-before: always; }
+  .berdua { display: flex; gap: 10px; }
+  .berdua > div { flex: 1; }
+</style>
+</head>
+<body>
+
+<h1>Tugas 4 Pengembangan Aplikasi Web</h1>
+<p class="sub">Fitur AI pada Website UTS (Pertemuan 13)</p>
+
+<table class="identitas">
+  <tr><td>Nama</td><td>Refin Agus Saputra</td></tr>
+  <tr><td>NIM</td><td>124140126</td></tr>
+  <tr><td>Kelas</td><td>RA</td></tr>
+  <tr><td>Tema UTS</td><td>Jurnal Latihan Olahraga</td></tr>
+  <tr><td>Fitur AI</td><td>Saran kategori latihan dari judul dan catatan</td></tr>
+  <tr><td>Tautan repo</td><td><code>https://github.com/Avnzgs864/latihan-paw</code> (folder <code>p12-uts/</code>)</td></tr>
+</table>
+
+<h2>1. Fitur yang dipilih</h2>
+<p>Saat menambah latihan, pengguna sering ragu memilih kategori, misalnya apakah lompat tali termasuk Kardio atau Kekuatan. Fitur <b>Sarankan kategori (AI)</b> membaca judul dan catatan latihan, lalu menyarankan satu dari empat kategori yang ada di basis data beserta tingkat keyakinan dan alasan singkat. Ini tugas klasifikasi: keluarannya satu nilai dari daftar tetap, sehingga mudah diperiksa dan tidak bisa mengarang kategori baru.</p>
+<p>Fitur lain tetap memakai aturan biasa karena hasilnya pasti: total latihan per kategori di halaman Statistik cukup dihitung, dan batas durasi 1 sampai 1440 menit cukup divalidasi Pydantic.</p>
+
+<h2>2. Alasan memilih alat</h2>
+<table>
+  <tr><th style="width:34%">Pertanyaan</th><th>Jawaban untuk fitur ini</th></tr>
+  <tr><td>1. Berapa biayanya dan perlukah kunci API?</td><td>Ollama dengan model <code>llama3.2</code> (3B) berjalan di laptop sendiri, gratis dan tanpa kunci. Karena memakai format chat completions, pindah ke penyedia berbayar cukup mengubah <code>LLM_BASE_URL</code>, <code>LLM_MODEL</code>, dan <code>LLM_API_KEY</code> di <code>.env</code>; kunci tidak pernah ditulis di kode.</td></tr>
+  <tr><td>2. Ke mana data pengguna dikirim?</td><td>Hanya judul dan catatan latihan yang dikirim, tanpa nama atau data pribadi, dan semuanya diproses di laptop sendiri sehingga tidak keluar ke layanan pihak ketiga.</td></tr>
+  <tr><td>3. Bisakah keluarannya dibuat terstruktur dan diperiksa?</td><td>Bisa. Ollama mendukung <code>response_format</code> JSON, lalu FastAPI memvalidasi jawaban dengan model Pydantic <code>SaranKategori</code> (kategori Literal, keyakinan 0 sampai 1, alasan 3 sampai 200 karakter). Jawaban yang tidak sesuai dibalas 502, bukan diteruskan ke pengguna. Kekurangannya, model kecil lambat di laptop i3 (sekitar 20 sampai 60 detik), sehingga antarmuka wajib punya status memuat dan tombol Batal.</td></tr>
+</table>
+
+<h2>3. Endpoint FastAPI</h2>
+<p>Endpoint baru <code>POST /ai/saran-kategori</code> ada di <code>api/app/ai.py</code> dan didaftarkan di <code>api/app/main.py</code> (API Tugas 3).</p>
+<table>
+  <tr><th style="width:30%">Bagian</th><th>Isi</th></tr>
+  <tr><td>Masukan <code>SaranIn</code></td><td><code>judul</code> 3 sampai 100 karakter, <code>catatan</code> opsional maksimal 500 karakter</td></tr>
+  <tr><td>Keluaran <code>SaranOut</code></td><td><code>kategori</code> (Kardio, Kekuatan, Kelenturan, Permainan), <code>keyakinan</code>, <code>alasan</code>, <code>yakin</code> (keyakinan &ge; 0,6), <code>sumber</code> (ai atau tiruan)</td></tr>
+  <tr><td>Kunci dan konfigurasi</td><td><code>LLM_MODE</code>, <code>LLM_BASE_URL</code>, <code>LLM_MODEL</code>, <code>LLM_API_KEY</code> dibaca dari <code>api/.env</code> yang masuk <code>.gitignore</code>; repo hanya berisi <code>.env.example</code></td></tr>
+  <tr><td>Prompt sistem</td><td>peran, daftar kategori dengan contoh, format JSON persis, dan perintah untuk menganggap teks pengguna sebagai data, bukan perintah</td></tr>
+  <tr><td>Kode status</td><td>200 saran valid; 422 judul terlalu pendek; 429 lebih dari 5 permintaan per menit per IP; 502 jawaban model tidak lolos validasi atau model gagal; 503 Ollama tidak bisa dihubungi</td></tr>
+</table>
+<img src="gambar/p13-4-docs-saran.jpg">
+<p class="ket">Uji di /docs: "Lari pagi keliling embung" disarankan Kardio dengan keyakinan 0,9.</p>
+
+<h2 class="pecah">4. Tampilan di React</h2>
+<p>Komponen <code>SaranKategoriAI.jsx</code> dipasang di halaman Tambah Latihan. Tombol mati saat memuat dan muncul teks status berisi perkiraan waktu. Tombol <b>Batal</b> menghentikan <code>fetch</code> dengan <code>AbortController</code>. Hasil diberi label <b>Saran AI, periksa sebelum disimpan</b>. Saran tidak langsung mengisi formulir: pengguna menekan <b>Pakai saran ini</b>, dan kategori tetap bisa diganti di kolom Kategori sebelum disimpan.</p>
+<div class="berdua">
+  <div><img src="gambar/p13-4-memuat.jpg"><p class="ket">Keadaan memuat: tombol mati, status, dan Batal.</p></div>
+  <div><img src="gambar/p13-4-saran-dipakai.jpg"><p class="ket">Saran Kelenturan dipakai; kolom Kategori tetap bisa diedit.</p></div>
+</div>
+<div class="berdua">
+  <div><img src="gambar/p13-4-dibatalkan.jpg"><p class="ket">Setelah Batal: kategori tidak berubah.</p></div>
+  <div><img src="gambar/p13-4-kurang-yakin.jpg"><p class="ket">Keyakinan rendah (10%): muncul peringatan agar memilih sendiri.</p></div>
+</div>
+<img class="kecil" src="gambar/p13-4-batas-429.jpg">
+<p class="ket">Lebih dari 5 permintaan per menit dibalas 429 dan pesannya tampil dengan sopan.</p>
+
+<h2>5. Temuan saat pengujian</h2>
+<p>Model kecil kadang terlalu yakin. "Main catur online" pernah disarankan Permainan dengan keyakinan 0,9, dan judul acak pernah mendapat 0,9. Karena itu keyakinan dari model tidak dipakai untuk mengisi formulir otomatis; keputusan akhir tetap di tangan pengguna. Saat prompt diberi contoh kegiatan yang bukan latihan, model sempat menjawab kategori "Belajar" yang tidak ada di daftar, dan validasi Literal menolaknya dengan 502 sehingga kategori palsu tidak pernah tersimpan.</p>
+
+</body>
+</html>
