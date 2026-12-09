@@ -1,13 +1,18 @@
+import Link from "next/link";
 import "./globals.css";
 
-export const metadata = {
-  title: "KRS Mahasiswa",
-};
+export const metadata = { title: "KRS" };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="id">
-      <body>{children}</body>
+      <body>
+        <nav>
+          <Link href="/">Mata kuliah</Link>
+          <Link href="/krs">Tabel KRS</Link>
+        </nav>
+        {children}
+      </body>
     </html>
   );
 }
