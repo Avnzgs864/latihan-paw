@@ -49,3 +49,65 @@
     font-size: 0.85rem;
     margin-top: -4px;
 }
+.saran-ai {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 0.75rem;
+    border: 1px dashed #AC81C6;
+    border-radius: 8px;
+    background: #faf7fc;
+}
+.saran-ai label {
+    margin-top: 0;
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+.saran-ai-tombol {
+    display: flex;
+    gap: 0.5rem;
+}
+.formulir .saran-ai-tombol button {
+    margin-top: 0.25rem;
+    padding: 0.4rem 1rem;
+}
+.formulir .saran-ai-tombol .tombol-batal {
+    background: #fff;
+    color: #6b3f8a;
+    border: 1px solid #AC81C6;
+}
+.formulir button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+.saran-ai-status {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #555;
+    min-height: 1.2em;
+}
+.saran-ai-hasil p {
+    margin: 0.25rem 0;
+    font-size: 0.9rem;
+}
+.label-ai {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: #efe5f6;
+    color: #6b3f8a;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+.formulir .tombol-tautan {
+    margin: 0;
+    padding: 0;
+    background: none;
+    color: #6b3f8a;
+    text-decoration: underline;
+    font-size: inherit;
+}
+.saran-ai-hasil .peringatan-ai {
+    color: #8a5a00;
+    font-weight: 600;
+}

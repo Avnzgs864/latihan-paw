@@ -7,6 +7,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.orm import Session, joinedload
 
+from ai import SaranIn, SaranOut, batasi_permintaan, sarankan_kategori
 from database import get_db
 from models import Kategori, Latihan
 
@@ -122,3 +123,8 @@ def hapus_latihan(id: int, db: DB):
     db.delete(cari_latihan(db, id))
     db.commit()
     return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+
+@app.post("/ai/saran-kategori", response_model=SaranOut, dependencies=[Depends(batasi_permintaan)])
+async def saran_kategori(data: SaranIn):
+    return await sarankan_kategori(data)

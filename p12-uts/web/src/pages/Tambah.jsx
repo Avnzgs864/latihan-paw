@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import useKoleksi from '../hooks/useKoleksi.js'
+import SaranKategoriAI from '../components/SaranKategoriAI.jsx'
 import './Tambah.css'
 
 const AWAL = {
@@ -96,6 +97,10 @@ export default function Tambah() {
                 ))}
             </select>
             {pesanKolom('kategori')}
+            <SaranKategoriAI
+                judul={form.judul}
+                onPakai={(nama) => setForm((f) => ({ ...f, kategori: nama }))}
+            />
             <label htmlFor="tanggal">Tanggal</label>
             <input
                 id="tanggal"
